@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>NEXTATION – Future with GOING TO</title>
+  <style>
+    :root {
+      /* NEXTATION WEBSITE — COLOUR SYSTEM (from your PDF) */
+      --bg-main: #02030b; /* Page background */
+      --bg-gradient: radial-gradient(circle at top, #1c1f3b 0%, #050716 45%, #02030b 100%);
+      /* Surfaces / Cards */
+      --card-bg: rgba(15, 18, 40, 0.92);        /* Lesson panels */
+      --card-soft-bg: rgba(18, 21, 50, 0.88);   /* Tab cards and navigation buttons */
+      /* Neon accents */
+      --accent-cyan: #4ef2ff;   /* Cyan highlight around edges */
+      --accent-pink: #ff2f92;   /* Magenta highlight for buttons */
+      --accent-green: #4dff9b;  /* Success / tab completed mark */
+      --accent-yello: #ffe25f;  /* Accent blended in text gradients */
+      --accent-purple: #aa5dff; /* Hover glows and edges */
+      /* Text and borders */
+      --muted: rgba(255,255,255,0.65);
+      --border-glow: rgba(120,120,255,0.45);
+      /* Shadows */
+      --shadow-strong: 0 0 36px rgba(130,80,255,0.6);
+      --shadow-soft: 0 0 20px rgba(0,0,0,0.65);
+      /* Radii and transitions */
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --transition-fast: 0.18s ease-out;
+      --transition-med: 0.28s ease-out;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:var(--bg-gradient);
+      color:#fff;
+      min-height:100vh;
+      padding:32px 24px; /* Increased padding for more overall space */
+      display:flex;
+      justify-content:center;
+      line-height:1.8; /* Increased line height for better readability */
+    }
+    .app{max-width:1100px;width:100%;}
+
+    /* HEADER */
+    .neon-header{
+      position:relative;
+      padding:22px 24px 18px;
+      border-radius:var(--radius-lg);
+      background:rgba(3,5,20,0.9);
+      box-shadow:var(--shadow-soft);
+      border:1px solid var(--border-glow);
+      margin-bottom:32px; /* Increased margin-bottom */
+      overflow:hidden;
+    }
+    .neon-header::before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      background:linear-gradient(90deg,#00f5ff,#ff2f92,#ffe25f,#4dff9b);
+      opacity:0.5;
+      mix-blend-mode:screen;
+      pointer-events:none;
+      z-index:-1;
+    }
+    .header-main{display:flex;align-items:center;gap:20px;margin-bottom:12px;} /* Increased gap and margin */
+    .teacher-orb{
+      width:68px;height:68px;border-radius:50%;
+      background:radial-gradient(circle,#ffffff 0%,#00fff0 35%,#ff2f92 70%,#02030b 100%);
+      box-shadow:0 0 24px rgba(0,255,255,0.7),0 0 32px rgba(255,0,160,0.55);
+      flex-shrink:0;
+    }
+    .brand-title{
+      font-size:1.45rem;
+      background:linear-gradient(90deg,#4ef2ff,#ff2f92);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      font-weight:700;
+      letter-spacing:0.06em;
+      text-transform:uppercase;
+      margin-bottom:6px; /* Increased margin */
+    }
+    .brand-sub{
+      color:var(--muted);
+      font-size:0.95rem;
+      margin-top:4px; /* Increased margin */
+    }
+    .lesson-title{
+      margin-top:18px; /* Increased margin */
+      font-size:1.35rem; /* Slightly larger for emphasis */
+      color:var(--accent-cyan);
+      text-shadow:0 0 12px rgba(78,242,255,0.5);
+    }
+
+    .controls-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px; /* Increased gap */
+      margin-top:18px; /* Increased margin */
+      font-size:0.9rem;
+    }
+    .small-btn{
+      padding:8px 14px; /* Slightly larger padding */
+      border-radius:999px;
+      border:1px dashed rgba(255,255,255,0.35);
+      background:transparent;
+      color:#fff;
+      cursor:pointer;
+      font-size:0.85rem; /* Slightly larger font */
+      display:inline-flex;
+      align-items:center;
+      gap:8px; /* Increased gap */
+      transition:all var(--transition-fast);
+    }
+    .small-btn:hover{
+      border-color:var(--accent-cyan);
+      box-shadow:0 0 16px rgba(78,242,255,0.5);
+      background:rgba(4,10,40,0.9);
+    }
+
+    /* TABS */
+    .tabs{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px; /* Increased gap */
+      margin-bottom:28px; /* Increased margin */
+      justify-content:center;
+    }
+    .tab{
+      padding:10px 18px; /* Increased padding */
+      border-radius:var(--radius-md);
+      background:radial-gradient(circle at top, rgba(255,255,255,0.09), rgba(7,10,28,0.96));
+      border:1px solid rgba(130,140,200,0.4);
+      color:rgba(255,255,255,0.8);
+      cursor:pointer;
+      font-weight:600;
+      transition:all var(--transition-fast);
+      box-shadow:var(--shadow-soft);
+      text-transform:uppercase;
+      letter-spacing:0.03em;
+      font-size:0.9rem; /* Slightly larger font */
+    }
+    .tab:hover:not(.active){
+      border-color:var(--accent-purple);
+      color:var(--accent-purple);
+      box-shadow:0 0 18px rgba(170,93,255,0.6);
+      transform:translateY(-2px);
+    }
+    .tab.active{
+      background:linear-gradient(45deg, var(--accent-pink), var(--accent-purple));
+      border-color:var(--accent-cyan);
+      color:#fff;
+      box-shadow:var(--shadow-strong);
+      pointer-events:none;
+    }
+    .tab.completed{
+      border-color:var(--accent-green);
+      color:var(--accent-green);
+    }
+    .tab.completed:hover{
+      border-color:var(--accent-green);
+      color:var(--accent-green);
+      box-shadow:0 0 18px rgba(77,255,155,0.6);
+    }
+
+    /* CARD CONTENT */
+    .card-inner{
+      background:var(--card-bg);
+      border-radius:var(--radius-lg);
+      padding:32px; /* Increased padding */
+      box-shadow:var(--shadow-strong);
+      border:1px solid var(--border-glow);
+      margin-bottom:28px; /* Increased margin */
+      display:none; /* Hidden by default, shown by JS */
+    }
+
+    .section-title{
+      font-size:1.6rem; /* Slightly larger */
+      color:var(--accent-cyan);
+      text-shadow:0 0 10px rgba(78,242,255,0.4);
+      margin-bottom:18px; /* Increased margin */
+      text-align:center;
+      font-weight:700;
+      line-height:1.3;
+    }
+    .section-sub{
+      font-size:1.1rem; /* Slightly larger */
+      color:var(--muted);
+      margin-bottom:24px; /* Increased margin */
+      text-align:center;
+    }
+
+    .content-block{
+      background:var(--card-soft-bg);
+      border-radius:var(--radius-md);
+      padding:24px; /* Increased padding */
+      margin-bottom:28px; /* Increased margin */
+      border:1px solid rgba(100,100,200,0.3);
+      position:relative;
+      overflow:hidden;
+    }
+    .content-block::before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      background:linear-gradient(45deg,var(--accent-cyan),var(--accent-purple));
+      opacity:0.15;
+      mix-blend-mode:screen;
+      pointer-events:none;
+      z-index:-1;
+    }
+
+    .sub-title{
+      font-size:1.3rem; /* Slightly larger */
+      color:var(--accent-yello);
+      margin-bottom:16px; /* Increased margin */
+      font-weight:600;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .sub-title span{
+      font-size:1.1rem;
+      color:var(--accent-pink);
+    }
+
+    .example-en{
+      font-size:1.7rem; /* Larger for emphasis */
+      font-weight:700;
+      color:var(--accent-cyan);
+      text-shadow:0 0 15px rgba(78,242,255,0.6);
+      margin-bottom:12px; /* Increased margin */
+      text-align:center;
+    }
+    .example-pt{
+      font-size:1.1rem; /* Slightly larger */
+      color:var(--muted);
+      margin-bottom:20px; /* Increased margin */
+      text-align:center;
+      font-style:italic;
+    }
+
+    .block-container{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:10px; /* Increased gap */
+      margin-bottom:24px; /* Increased margin */
+    }
+    .word-block{
+      background:rgba(255,255,255,0.1);
+      padding:8px 14px; /* Increased padding */
+      border-radius:var(--radius-sm);
+      border:1px solid rgba(255,255,255,0.2);
+      font-weight:500;
+      color:#fff;
+      font-size:1.05rem; /* Slightly larger font */
+    }
+    .word-block.highlight{
+      background:rgba(78,242,255,0.2);
+      border-color:var(--accent-cyan);
+      box-shadow:0 0 8px var(--accent-cyan);
+    }
+    .word-block.pink-highlight{
+      background:rgba(255,47,146,0.2);
+      border-color:var(--accent-pink);
+      box-shadow:0 0 8px var(--accent-pink);
+    }
+
+    .super-tip{
+      background:rgba(170,93,255,0.15);
+      border-left:5px solid var(--accent-purple);
+      padding:18px 22px; /* Increased padding */
+      border-radius:var(--radius-md);
+      margin-top:28px; /* Increased margin */
+      margin-bottom:28px; /* Increased margin */
+      font-size:0.98rem; /* Slightly larger font */
+      line-height:1.6;
+    }
+    .super-tip strong{
+      color:var(--accent-purple);
+      text-shadow:0 0 8px rgba(170,93,255,0.5);
+    }
+
+    .explanation-text{
+      margin-bottom:20px; /* Increased margin */
+      font-size:1.05rem; /* Slightly larger font */
+      line-height:1.7;
+    }
+    .explanation-text strong{
+      color:var(--accent-yello);
+      text-shadow:0 0 5px rgba(255,226,95,0.3);
+    }
+    .explanation-text em{
+      color:var(--accent-pink);
+      font-style:normal;
+    }
+
+    .micro-practice-section{
+      background:rgba(255,255,255,0.08);
+      border-radius:var(--radius-md);
+      padding:20px; /* Increased padding */
+      margin-top:28px; /* Increased margin */
+      border:1px dashed rgba(255,255,255,0.2);
+    }
+    .micro-practice-section h4{
+      color:var(--accent-green);
+      font-size:1.15rem; /* Slightly larger */
+      margin-bottom:16px; /* Increased margin */
+      text-align:center;
+    }
+    .micro-practice-input-group{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px; /* Increased gap */
+      justify-content:center;
+      margin-bottom:16px; /* Increased margin */
+    }
+    .micro-practice-input-group input{
+      background:rgba(0,0,0,0.4);
+      border:1px solid var(--accent-cyan);
+      border-radius:var(--radius-sm);
+      padding:10px 12px; /* Increased padding */
+      color:#fff;
+      font-size:1rem; /* Slightly larger font */
+      flex:1;
+      min-width:120px;
+      max-width:200px;
+    }
+    .micro-practice-input-group input:focus{
+      outline:none;
+      box-shadow:0 0 10px var(--accent-cyan);
+    }
+    .micro-practice-button{
+      background:var(--accent-green);
+      color:var(--bg-main);
+      padding:10px 20px; /* Increased padding */
+      border-radius:var(--radius-md);
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      font-size:1rem; /* Slightly larger font */
+      transition:background var(--transition-fast), transform var(--transition-fast);
+      display:block;
+      width:fit-content;
+      margin:16px auto 0; /* Centered with increased margin */
+    }
+    .micro-practice-button:hover{
+      background:linear-gradient(90deg, #4dff9b, #00f5ff);
+      transform:scale(1.03);
+      box-shadow:0 0 15px var(--accent-green);
+    }
+    .feedback-message{
+      text-align:center;
+      margin-top:12px; /* Increased margin */
+      font-weight:600;
+      font-size:0.95rem; /* Slightly larger font */
+    }
+
+    .exercise-section{
+      background:rgba(255,255,255,0.08);
+      border-radius:var(--radius-md);
+      padding:24px; /* Increased padding */
+      margin-top:32px; /* Increased margin */
+      border:1px dashed rgba(255,255,255,0.2);
+    }
+    .exercise-section h3{
+      color:var(--accent-yello);
+      font-size:1.25rem; /* Slightly larger */
+      margin-bottom:18px; /* Increased margin */
+      text-align:center;
+    }
+    .exercise-section p{
+      margin-bottom:12px; /* Increased margin */
+      font-size:1rem;
+    }
+    .exercise-section input[type="text"]{
+      width:100%;
+      background:rgba(0,0,0,0.4);
+      border:1px solid var(--accent-purple);
+      border-radius:var(--radius-sm);
+      padding:10px 12px; /* Increased padding */
+      color:#fff;
+      font-size:1rem; /* Slightly larger font */
+      margin-bottom:12px; /* Increased margin */
+    }
+    .exercise-section input[type="text"]:focus{
+      outline:none;
+      box-shadow:0 0 10px var(--accent-purple);
+    }
+    .exercise-section button{
+      background:var(--accent-purple);
+      color:var(--bg-main);
+      padding:10px 20px; /* Increased padding */
+      border-radius:var(--radius-md);
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      font-size:1rem; /* Slightly larger font */
+      transition:background var(--transition-fast), transform var(--transition-fast);
+      display:block;
+      width:fit-content;
+      margin:16px auto 0; /* Centered with increased margin */
+    }
+    .exercise-section button:hover{
+      background:linear-gradient(90deg, var(--accent-purple), var(--accent-pink));
+      transform:scale(1.03);
+      box-shadow:0 0 15px var(--accent-purple);
+    }
+
+    /* GENERAL WRITING AREA */
+    .writing-area{
+      background:var(--card-soft-bg);
+      border-radius:var(--radius-md);
+      padding:24px; /* Increased padding */
+      margin-top:32px; /* Increased margin */
+      border:1px solid rgba(100,100,200,0.3);
+    }
+    .writing-area h3{
+      color:var(--accent-cyan);
+      font-size:1.25rem; /* Slightly larger */
+      margin-bottom:18px; /* Increased margin */
+      text-align:center;
+    }
+    .writing-area textarea{
+      width:100%;
+      min-height:150px;
+      background:rgba(0,0,0,0.4);
+      border:1px solid var(--accent-green);
+      border-radius:var(--radius-sm);
+      padding:12px; /* Increased padding */
+      color:#fff;
+      font-size:1rem; /* Slightly larger font */
+      line-height:1.6;
+      resize:vertical;
+    }
+    .writing-area textarea:focus{
+      outline:none;
+      box-shadow:0 0 10px var(--accent-green);
+    }
+    .char-counter{
+      text-align:right;
+      color:var(--muted);
+      font-size:0.85rem; /* Slightly larger font */
+      margin-top:8px; /* Increased margin */
+    }
+
+    /* AUDIO PRACTICE */
+    .audio-practice-section{
+      background:var(--card-soft-bg);
+      border-radius:var(--radius-md);
+      padding:24px; /* Increased padding */
+      margin-top:32px; /* Increased margin */
+      border:1px solid rgba(100,100,200,0.3);
+      text-align:center;
+    }
+    .audio-practice-section h3{
+      color:var(--accent-pink);
+      font-size:1.25rem; /* Slightly larger */
+      margin-bottom:18px; /* Increased margin */
+    }
+    .record-btn{
+      background:rgba(255,47,146,0.2);
+      border:2px solid var(--accent-pink);
+      border-radius:50%;
+      width:80px;
+      height:80px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      transition:all var(--transition-med);
+      margin-bottom:16px; /* Increased margin */
+    }
+    .record-btn:hover{
+      transform:scale(1.08);
+      box-shadow:0 0 25px var(--accent-pink);
+    }
+    .record-btn.recording{
+      background:rgba(255,0,0,0.3);
+      border-color:red;
+      box-shadow:0 0 30px red;
+      animation:pulse-red 1.5s infinite;
+    }
+    @keyframes pulse-red{
+      0%{box-shadow:0 0 0 0 rgba(255,0,0,0.7);}
+      70%{box-shadow:0 0 0 20px rgba(255,0,0,0);}
+      100%{box-shadow:0 0 0 0 rgba(255,0,0,0);}
+    }
+    .record-btn-inner{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      font-size:0.85rem; /* Slightly larger font */
+      color:#fff;
+    }
+    .record-dot{
+      font-size:2.2rem; /* Larger dot */
+      line-height:1;
+    }
+    .audio-status{
+      color:var(--muted);
+      font-size:0.95rem; /* Slightly larger font */
+      margin-top:12px; /* Increased margin */
+    }
+    .audio-status strong{
+      color:var(--accent-pink);
+      text-shadow:0 0 5px rgba(255,47,146,0.3);
+    }
+    .reset-btn{
+      background:transparent;
+      border:1px dashed rgba(255,255,255,0.3);
+      color:var(--muted);
+      padding:6px 12px; /* Increased padding */
+      border-radius:999px;
+      font-size:0.8rem; /* Slightly larger font */
+      cursor:pointer;
+      margin-top:16px; /* Increased margin */
+      transition:all var(--transition-fast);
+    }
+    .reset-btn:hover{
+      border-color:var(--accent-yello);
+      color:var(--accent-yello);
+      box-shadow:0 0 10px rgba(255,226,95,0.5);
+    }
+
+    /* FOOTER NAVIGATION */
+    .footer-nav{
+      display:flex;
+      justify-content:space-between;
+      margin-top:32px; /* Increased margin */
+      padding-top:24px; /* Increased padding */
+      border-top:1px solid rgba(255,255,255,0.1);
+    }
+    .nav-button{
+      background:var(--accent-purple);
+      color:var(--bg-main);
+      padding:12px 24px; /* Increased padding */
+      border-radius:var(--radius-md);
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      font-size:1.05rem; /* Slightly larger font */
+      transition:background var(--transition-fast), transform var(--transition-fast);
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+    .nav-button:hover{
+      background:linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+      transform:scale(1.03);
+      box-shadow:0 0 20px var(--accent-purple);
+    }
+    .nav-button.prev{
+      background:var(--accent-pink);
+    }
+    .nav-button.prev:hover{
+      background:linear-gradient(90deg, var(--accent-pink), var(--accent-yello));
+      box-shadow:0 0 20px var(--accent-pink);
+    }
+    .nav-button:disabled{
+      background:rgba(50,50,50,0.6);
+      color:rgba(255,255,255,0.4);
+      cursor:not-allowed;
+      box-shadow:none;
+      transform:none;
+    }
+
+    /* EXPORT BAR */
+    .export-bar{
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+      margin-top:24px;
+    }
+    .export-bar button{
+      background:var(--card-soft-bg);
+      border:1px solid var(--border-glow);
+      color:var(--accent-cyan);
+      padding:8px 16px;
+      border-radius:var(--radius-md);
+      cursor:pointer;
+      font-size:0.9rem;
+      transition:all var(--transition-fast);
+    }
+    .export-bar button:hover{
+      background:var(--accent-cyan);
+      color:var(--bg-main);
+      box-shadow:0 0 15px var(--accent-cyan);
+    }
+
+    /* PDF EXPORT STYLES */
+    @media print {
+      body{
+        background: #fff;
+        color: #000;
+        padding: 20mm;
+        line-height: 1.6;
+        font-size: 12pt;
+      }
+      .app{
+        max-width: 100%;
+        box-shadow: none;
+        border: none;
+      }
+      .neon-header, .tabs, .controls-row, .footer-nav, .export-bar, .micro-practice-section, .exercise-section, .writing-area, .audio-practice-section, .super-tip, .feedback-message, .char-counter, button, input, textarea, select {
+        display: none !important;
+      }
+      .card-inner{
+        display: block !important;
+        background: #fff;
+        color: #000;
+        padding: 15mm;
+        margin-bottom: 15mm;
+        border: 1px solid #ccc;
+        box-shadow: none;
+        page-break-inside: avoid;
+      }
+      .section-title, .sub-title, .example-en, .example-pt, .explanation-text, .word-block{
+        color: #000 !important;
+        text-shadow: none !important;
+        background: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin-bottom: 0.5em !important;
+        text-align: left !important;
+      }
+      .section-title{ font-size: 18pt; margin-bottom: 1em !important; }
+      .sub-title{ font-size: 14pt; font-weight: bold; margin-top: 1em !important; }
+      .example-en{ font-size: 16pt; font-weight: bold; margin-bottom: 0.5em !important; }
+      .example-pt{ font-size: 12pt; font-style: italic; margin-bottom: 1em !important; }
+      .word-block{ display: inline-block; margin-right: 5px; border: 1px solid #eee !important; padding: 2px 5px !important; }
+      .explanation-text{ font-size: 11pt; margin-bottom: 1em !important; }
+      .explanation-text strong, .explanation-text em{ color: #000 !important; font-weight: bold; font-style: normal; }
+      .content-block{
+        background: #f9f9f9;
+        border: 1px solid #eee;
+        padding: 10mm;
+        margin-bottom: 10mm;
+        page-break-inside: avoid;
+      }
+      /* Ensure page breaks don't cut content mid-section */
+      .card-inner > div {
+        page-break-inside: avoid;
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .header-main{flex-direction:column;text-align:center;}
+      .teacher-orb{margin-bottom:10px;}
+      .brand-title{font-size:1.2rem;}
+      .brand-sub{font-size:0.85rem;}
+      .lesson-title{font-size:1.1rem;}
+      .tabs{flex-direction:column;align-items:stretch;}
+      .tab{width:100%;text-align:center;}
+      .card-inner{padding:24px;}
+      .section-title{font-size:1.4rem;}
+      .section-sub{font-size:1rem;}
+      .content-block{padding:18px;}
+      .sub-title{font-size:1.1rem;}
+      .example-en{font-size:1.5rem;}
+      .example-pt{font-size:1rem;}
+      .word-block{font-size:0.95rem;}
+      .super-tip{padding:16px;}
+      .explanation-text{font-size:0.95rem;}
+      .micro-practice-input-group input{min-width:unset;width:100%;}
+      .nav-button{width:100%;justify-content:center;}
+      .footer-nav{flex-direction:column;gap:15px;}
+      .export-bar{justify-content:center;}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="neon-header">
+      <div class="header-main">
+        <div class="teacher-orb"></div>
+        <div>
+          <h1 class="brand-title">NEXTATION</h1>
+          <p class="brand-sub">Sua jornada para a fluência em inglês</p>
+        </div>
+      </div>
+      <h2 class="lesson-title">🚀 Future Simple: GOING TO (Planos & Intenções)</h2>
+      <div class="controls-row">
+        <button class="small-btn" onclick="speak('Welcome to the Future Simple lesson with GOING TO!')">
+          <span class="material-icons">🔊</span> Ouvir Introdução
+        </button>
+        <button class="small-btn" onclick="copyToSpreadsheet()">
+          <span class="material-icons">📋</span> Copiar para Planilha
+        </button>
+        <button class="small-btn" onclick="window.print()">
+          <span class="material-icons">📄</span> Exportar para PDF
+        </button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab" data-tab="overview" role="tab" aria-selected="false" onclick="showTab('overview')">
+        🧠 Overview
+      </button>
+      <button class="tab" data-tab="i-am-going-to-study" role="tab" aria-selected="false" onclick="showTab('i-am-going-to-study')">
+        📚 I am going to study
+      </button>
+      <button class="tab" data-tab="they-are-going-to-start" role="tab" aria-selected="false" onclick="showTab('they-are-going-to-start')">
+        🚀 They are going to start
+      </button>
+      <button class="tab" data-tab="she-is-going-to-cook" role="tab" aria-selected="false" onclick="showTab('she-is-going-to-cook')">
+        🍳 She is going to cook
+      </button>
+      <button class="tab" data-tab="practice" role="tab" aria-selected="false" onclick="showTab('practice')">
+        ✍️ Practice Time!
+      </button>
+      <button class="tab" data-tab="talk-it-out" role="tab" aria-selected="false" onclick="showTab('talk-it-out')">
+        🗣️ Talk it Out!
+      </button>
+    </nav>
+
+    <main class="content">
+      <!-- TAB: Overview -->
+      <section id="tab-overview" class="card-inner">
+        <h3 class="section-title">🧠 Overview: Future com GOING TO</h3>
+        <p class="section-sub">Entenda quando e como usar o "GOING TO" para expressar o futuro em inglês.</p>
+
+        <div class="content-block">
+          <h4 class="sub-title">🤔 O que é o "GOING TO"?</h4>
+          <p class="explanation-text">
+            O <strong>"GOING TO"</strong> é uma das formas mais comuns de falar sobre o futuro em inglês.
+            Ele é usado principalmente para expressar:
+          </p>
+          <ul>
+            <li class="explanation-text">
+              ✅ <strong>Planos e Intenções Futuras:</strong> Coisas que você já decidiu fazer.
+              <br>
+              <em style="color:var(--accent-pink);">Ex: "I am going to visit my aunt next week." (Eu vou visitar minha tia semana que vem.)</em>
+            </li>
+            <li class="explanation-text">
+              ✅ <strong>Previsões Baseadas em Evidências:</strong> Quando você vê algo que indica que algo vai acontecer.
+              <br>
+              <em style="color:var(--accent-pink);">Ex: "Look at those dark clouds! It is going to rain." (Olha aquelas nuvens escuras! Vai chover.)</em>
+            </li>
+          </ul>
+
+          <h4 class="sub-title">🆚 GOING TO vs. WILL (Revisão Rápida)</h4>
+          <p class="explanation-text">
+            Lembra do <strong>WILL</strong>? Ele é mais para decisões espontâneas, promessas ou previsões sem evidência forte.
+            O <strong>GOING TO</strong>, por outro lado, é para aquilo que já está mais "decidido" ou "visível".
+          </p>
+          <div class="super-tip">
+            <strong>💡 É nosso!</strong> Pense no "GOING TO" como o nosso <strong>"VOU + VERBO"</strong> em português.
+            "Eu vou estudar", "Eles vão começar", "Ela vai cozinhar". É uma tradução bem direta!
+          </div>
+        </div>
+
+        <div class="content-block">
+          <h4 class="sub-title">🛠️ A Estrutura do GOING TO</h4>
+          <p class="explanation-text">
+            A estrutura é simples, mas tem um detalhe importante: o verbo <strong>TO BE (am/is/are)</strong> sempre vem antes do "going to"!
+          </p>
+          <p class="explanation-text">
+            <strong>Fórmula Mágica:</strong>
+            <br>
+            <span class="word-block pink-highlight">SUJEITO</span> + <span class="word-block highlight">AM / IS / ARE</span> + <span class="word-block pink-highlight">GOING TO</span> + <span class="word-block highlight">VERBO (forma base)</span> + <span class="word-block pink-highlight">COMPLEMENTO</span>
+          </p>
+          <p class="explanation-text">
+            Lembre-se de conjugar o <strong>TO BE</strong> corretamente:
+            <ul>
+              <li class="explanation-text"><strong>I <span class="highlight">am</span> going to...</strong></li>
+              <li class="explanation-text"><strong>You / We / They <span class="highlight">are</span> going to...</strong></li>
+              <li class="explanation-text"><strong>He / She / It <span class="highlight">is</span> going to...</strong></li>
+            </ul>
+          </p>
+        </div>
+
+        <div class="exercise-section">
+          <h3>🎯 Exercise: Build a "GOING TO" Sentence!</h3>
+          <p class="explanation-text">Vamos montar uma frase juntos. Escolha as opções para formar a frase: "Eu vou comer pizza."</p>
+          <div class="micro-practice-input-group">
+            <select id="ex-subject" class="input-block">
+              <option value="">(Sujeito)</option>
+              <option value="I">I</option>
+              <option value="You">You</option>
+              <option value="He">He</option>
+            </select>
+            <select id="ex-be" class="input-block">
+              <option value="">(To Be)</option>
+              <option value="am">am</option>
+              <option value="is">is</option>
+              <option value="are">are</option>
+            </select>
+            <span class="word-block">going to</span>
+            <select id="ex-verb" class="input-block">
+              <option value="">(Verbo)</option>
+              <option value="eat">eat</option>
+              <option value="sleep">sleep</option>
+              <option value="work">work</option>
+            </select>
+            <select id="ex-rest" class="input-block">
+              <option value="">(Resto)</option>
+              <option value="pizza">pizza</option>
+              <option value="home">home</option>
+              <option value="later">later</option>
+            </select>
+          </div>
+          <p class="explanation-text">Agora, escreva a frase completa em inglês:</p>
+          <input type="text" id="ex-sentence" placeholder="Sua frase completa aqui..." class="input-block">
+          <button onclick="checkOverviewExercise1()">Check Answer</button>
+          <p id="ex-feedback" class="feedback-message"></p>
+        </div>
+      </section>
+
+      <!-- TAB: I am going to study English. -->
+      <section id="tab-i-am-going-to-study" class="card-inner">
+        <h3 class="section-title">📚 I am going to study English.</h3>
+        <p class="section-sub">Meu plano é estudar inglês. Uma intenção clara para o futuro.</p>
+
+        <div class="content-block">
+          <h4 class="sub-title">Situação Real:</h4>
+          <p class="explanation-text">
+            Você está determinado a melhorar seu inglês e já se matriculou no curso.
+            É um plano!
+          </p>
+          <div class="example-en">I am going to study English.</div>
+          <div class="block-container">
+            <span class="word-block pink-highlight">I</span>
+            <span class="word-block highlight">am going to study</span>
+            <span class="word-block pink-highlight">English.</span>
+          </div>
+          <p class="example-pt">Eu vou estudar inglês.</p>
+          <button class="small-btn" onclick="speak('I am going to study English.')">
+            <span class="material-icons">🔊</span> Ouvir Frase
+          </button>
+
+          <div class="super-tip">
+            <strong>💡 É nosso!</strong> Veja como "am going to study" vira "vou estudar".
+            É quase uma tradução literal do nosso "ir + verbo". Fácil, né?
+          </div>
+
+          <div class="micro-practice-section">
+            <h4>✍️ Micro-Prática: Escreva os Blocos!</h4>
+            <p class="explanation-text">Preencha os espaços para formar a frase <strong>"I am going to study English."</strong></p>
+            <div class="micro-practice-input-group">
+              <input type="text" id="micro-i-1" placeholder="I">
+              <input type="text" id="micro-i-2" placeholder="am going to study">
+              <input type="text" id="micro-i-3" placeholder="English.">
+            </div>
+            <button class="micro-practice-button" onclick="checkMicroPractice('micro-i', ['I', 'am going to study', 'English.'], 'I am going to study English.')">
+              Check
+            </button>
+            <p id="micro-i-feedback" class="feedback-message"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: They are going to start a project. -->
+      <section id="tab-they-are-going-to-start" class="card-inner">
+        <h3 class="section-title">🚀 They are going to start a project.</h3>
+        <p class="section-sub">Eles têm um plano definido para iniciar um projeto.</p>
+
+        <div class="content-block">
+          <h4 class="sub-title">Situação Real:</h4>
+          <p class="explanation-text">
+            Sua equipe teve uma reunião e decidiu que o projeto começa na próxima semana.
+            É um plano concreto!
+          </p>
+          <div class="example-en">They are going to start a project.</div>
+          <div class="block-container">
+            <span class="word-block pink-highlight">They</span>
+            <span class="word-block highlight">are going to start</span>
+            <span class="word-block pink-highlight">a project.</span>
+          </div>
+          <p class="example-pt">Eles vão começar um projeto.</p>
+          <button class="small-btn" onclick="speak('They are going to start a project.')">
+            <span class="material-icons">🔊</span> Ouvir Frase
+          </button>
+
+          <div class="super-tip">
+            <strong>💡 Atenção ao TO BE!</strong> Para "They", usamos "are".
+            "They <strong>are</strong> going to start". Nunca esqueça do "to be" antes do "going to"!
+          </div>
+
+          <div class="micro-practice-section">
+            <h4>✍️ Micro-Prática: Escreva os Blocos!</h4>
+            <p class="explanation-text">Preencha os espaços para formar a frase <strong>"They are going to start a project."</strong></p>
+            <div class="micro-practice-input-group">
+              <input type="text" id="micro-they-1" placeholder="They">
+              <input type="text" id="micro-they-2" placeholder="are going to start">
+              <input type="text" id="micro-they-3" placeholder="a project.">
+            </div>
+            <button class="micro-practice-button" onclick="checkMicroPractice('micro-they', ['They', 'are going to start', 'a project.'], 'They are going to start a project.')">
+              Check
+            </button>
+            <p id="micro-they-feedback" class="feedback-message"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: She is going to cook dinner tonight. -->
+      <section id="tab-she-is-going-to-cook" class="card-inner">
+        <h3 class="section-title">🍳 She is going to cook dinner tonight.</h3>
+        <p class="section-sub">Ela já decidiu e planejou cozinhar o jantar hoje à noite.</p>
+
+        <div class="content-block">
+          <h4 class="sub-title">Situação Real:</h4>
+          <p class="explanation-text">
+            Sua amiga te avisou que já comprou os ingredientes e vai preparar o jantar.
+            É um plano para a noite!
+          </p>
+          <div class="example-en">She is going to cook dinner tonight.</div>
+          <div class="block-container">
+            <span class="word-block pink-highlight">She</span>
+            <span class="word-block highlight">is going to cook</span>
+            <span class="word-block pink-highlight">dinner</span>
+            <span class="word-block pink-highlight">tonight.</span>
+          </div>
+          <p class="example-pt">Ela vai cozinhar o jantar hoje à noite.</p>
+          <button class="small-btn" onclick="speak('She is going to cook dinner tonight.')">
+            <span class="material-icons">🔊</span> Ouvir Frase
+          </button>
+
+          <div class="super-tip">
+            <strong>💡 Lembrete do TO BE!</strong> Para "She", usamos "is".
+            "She <strong>is</strong> going to cook". O "to be" é o "motor" do "going to"!
+          </div>
+
+          <div class="micro-practice-section">
+            <h4>✍️ Micro-Prática: Escreva os Blocos!</h4>
+            <p class="explanation-text">Preencha os espaços para formar a frase <strong>"She is going to cook dinner tonight."</strong></p>
+            <div class="micro-practice-input-group">
+              <input type="text" id="micro-she-1" placeholder="She">
+              <input type="text" id="micro-she-2" placeholder="is going to cook">
+              <input type="text" id="micro-she-3" placeholder="dinner">
+              <input type="text" id="micro-she-4" placeholder="tonight.">
+            </div>
+            <button class="micro-practice-button" onclick="checkMicroPractice('micro-she', ['She', 'is going to cook', 'dinner', 'tonight.'], 'She is going to cook dinner tonight.')">
+              Check
+            </button>
+            <p id="micro-she-feedback" class="feedback-message"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: Practice Time! -->
+      <section id="tab-practice" class="card-inner">
+        <h3 class="section-title">✍️ Practice Time!</h3>
+        <p class="section-sub">Hora de colocar em prática o que você aprendeu sobre o Future com GOING TO!</p>
+
+        <div class="exercise-section">
+          <h3>Transforme as frases para o futuro com GOING TO:</h3>
+          <p class="explanation-text">1. I study English. →</p>
+          <input type="text" id="write-ex1-1" placeholder="Sua resposta aqui...">
+          <p class="explanation-text">2. She eats pizza. →</p>
+          <input type="text" id="write-ex1-2" placeholder="Sua resposta aqui...">
+          <p class="explanation-text">3. We work from home. →</p>
+          <input type="text" id="write-ex1-3" placeholder="Sua resposta aqui...">
+          <p class="explanation-text">4. He sees his friend. →</p>
+          <input type="text" id="write-ex1-4" placeholder="Sua resposta aqui...">
+          <p class="explanation-text">5. They buy a new car. →</p>
+          <input type="text" id="write-ex1-5" placeholder="Sua resposta aqui...">
+          <button onclick="checkWritingExercise1()">Check All Answers</button>
+          <p id="write-ex1-feedback" class="feedback-message"></p>
+        </div>
+
+        <div class="writing-area">
+          <h3>Escreva suas próprias frases com GOING TO:</h3>
+          <p class="explanation-text">Pense em 3 a 5 coisas que você ou alguém que você conhece <strong>vai fazer</strong> em breve. Use o "GOING TO"!</p>
+          <textarea id="write-area" placeholder="Ex: I am going to travel next month. My friend is going to start a new job."></textarea>
+          <p id="char-counter" class="char-counter">0 caracteres</p>
+        </div>
+      </section>
+
+      <!-- TAB: Talk it Out! -->
+      <section id="tab-talk-it-out" class="card-inner">
+        <h3 class="section-title">🗣️ Talk it Out!</h3>
+        <p class="section-sub">A prática da fala é essencial. Use o botão abaixo para se comprometer a falar em voz alta!</p>
+
+        <div class="audio-practice-section">
+          <h3>Pratique sua pronúncia e fluência!</h3>
+          <p class="explanation-text">
+            Clique no botão <strong>🔴 Gravar</strong> e fale em voz alta as frases que você aprendeu e criou com <strong>GOING TO</strong>.
+            Não se preocupe, nenhum áudio é realmente gravado, é um compromisso com sua prática!
+          </p>
+          <button id="record-btn" class="record-btn" onclick="toggleRecord()">
+            <div class="record-btn-inner">
+              <span id="record-dot">⏺️</span>
+              <span id="record-text">Marcar momento de prática</span>
+            </div>
+          </button>
+          <p id="audio-status" class="audio-status">Nenhum áudio real é gravado – use o botão como compromisso de prática em voz alta. 🎧</p>
+          <button class="reset-btn" onclick="resetPractice()">Resetar Prática</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-nav">
+      <button class="nav-button prev" onclick="prevTab()">
+        <span class="material-icons">◀️</span> Anterior
+      </button>
+      <button class="nav-button next" onclick="nextTab()">
+        Próximo <span class="material-icons">▶️</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+  // Helper to normalize strings for comparison (case-insensitive, trim, remove punctuation)
+  function normalizeSimple(str){
+    return str.toLowerCase().trim().replace(/[.,!?;]/g, '');
+  }
+
+  // Define the order of tabs for navigation
+  const tabOrder = ['overview', 'i-am-going-to-study', 'they-are-going-to-start', 'she-is-going-to-cook', 'practice', 'talk-it-out'];
+
+  function showTab(id){
+    document.querySelectorAll('.card-inner').forEach(el => el.style.display='none');
+    const target = document.getElementById('tab-'+id);
+    if(target) target.style.display='block';
+
+    document.querySelectorAll('.tab').forEach(t=>{
+      const isActive = t.dataset.tab === id;
+      t.classList.toggle('active', isActive);
+      if(isActive) t.classList.add('completed'); // Mark tab as completed when visited
+      t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+
+    // Update navigation buttons state
+    const activeIdx = tabOrder.indexOf(id);
+    document.querySelector('.nav-button.prev').disabled = (activeIdx === 0);
+    document.querySelector('.nav-button.next').disabled = (activeIdx === tabOrder.length - 1);
+  }
+
+  function nextTab(){
+    const active = document.querySelector('.tab.active');
+    if(!active) return;
+    const idx = tabOrder.indexOf(active.dataset.tab);
+    if(idx < tabOrder.length-1) showTab(tabOrder[idx+1]);
+  }
+
+  function prevTab(){
+    const active = document.querySelector('.tab.active');
+    if(!active) return;
+    const idx = tabOrder.indexOf(active.dataset.tab);
+    if(idx > 0) showTab(tabOrder[idx-1]);
+  }
+
+  function speak(text){
+    if(!('speechSynthesis' in window)){
+      alert('Seu navegador não suporta áudio (SpeechSynthesis).');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.98;
+    u.pitch = 1.0;
+    window.speechSynthesis.speak(u);
+  }
+
+  // Overview Exercise 1: Build a "GOING TO" Sentence
+  function checkOverviewExercise1(){
+    const subj = document.getElementById('ex-subject').value;
+    const be = document.getElementById('ex-be').value;
+    const verb = document.getElementById('ex-verb').value;
+    const rest = document.getElementById('ex-rest').value;
+    const sentence = document.getElementById('ex-sentence').value;
+    const feedback = document.getElementById('ex-feedback');
+
+    if(!subj || !be || !verb || !rest){
+      feedback.textContent = 'Escolha todos os blocos: sujeito, to be, verbo e resto.';
+      feedback.style.color = '#ffe25f';
+      return;
+    }
+    if(!sentence || !sentence.trim()){
+      feedback.textContent = 'Agora escreva a frase completa em inglês.';
+      feedback.style.color = '#ffe25f';
+      return;
+    }
+
+    const target = `${subj} ${be} going to ${verb} ${rest}.`;
+    const userNorm = normalizeSimple(sentence);
+    const targetNorm = normalizeSimple(target);
+
+    if(userNorm === targetNorm){
+      feedback.textContent = `Perfeito! "${target}" – blocos na ordem certa. ✅`;
+      feedback.style.color = '#4dff9b';
+    }else{
+      feedback.textContent = `Quase. Modelo esperado: "${target}"`;
+      feedback.style.color = '#ff8aa8';
+    }
+  }
+
+  // Micro Practice Check Function for block-by-block exercises
+  function checkMicroPractice(exerciseId, correctAnswers, fullSentence) {
+    let allCorrect = true;
+    const inputs = [];
+    for (let i = 1; i <= correctAnswers.length; i++) {
+      const input = document.getElementById(`${exerciseId}-${i}`);
+      inputs.push(input);
+      if (input && normalizeSimple(input.value) !== normalizeSimple(correctAnswers[i-1])) {
+        allCorrect = false;
+      }
+    }
+    const feedback = document.getElementById(`${exerciseId}-feedback`);
+
+    if (feedback) {
+      if (allCorrect) {
+        feedback.textContent = `Perfeito! "${fullSentence}" ✅`;
+        feedback.style.color = '#4dff9b';
+      } else {
+        feedback.textContent = `Quase. Tente novamente. A frase completa é: "${fullSentence}"`;
+        feedback.style.color = '#ff8aa8';
+      }
+    }
+  }
+
+  // Writing Exercise 1: Transform sentences
+  function checkWritingExercise1(){
+    const q1 = document.getElementById('write-ex1-1').value;
+    const q2 = document.getElementById('write-ex1-2').value;
+    const q3 = document.getElementById('write-ex1-3').value;
+    const q4 = document.getElementById('write-ex1-4').value;
+    const q5 = document.getElementById('write-ex1-5').value;
+    const feedback = document.getElementById('write-ex1-feedback');
+
+    const targets = [
+      'I am going to study English.',
+      'She is going to eat pizza.',
+      'We are going to work from home.',
+      'He is going to see his friend.',
+      'They are going to buy a new car.'
+    ];
+
+    let allCorrect = true;
+    const userAnswers = [q1, q2, q3, q4, q5];
+    for(let i=0; i<targets.length; i++){
+      if(normalizeSimple(userAnswers[i]) !== normalizeSimple(targets[i])){
+        allCorrect = false;
+        break;
+      }
+    }
+
+    if(allCorrect){
+      feedback.textContent = 'Excelente! Todas as frases estão corretas no Future com GOING TO. ✅';
+      feedback.style.color = '#4dff9b';
+    }else{
+      feedback.textContent = 'Algumas respostas estão incorretas. Revise a estrutura (Subject + am/is/are + going to + Verb).';
+      feedback.style.color = '#ff8aa8';
+    }
+  }
+
+  const writeArea = document.getElementById('write-area');
+  const counterEl = document.getElementById('char-counter');
+  if(writeArea && counterEl){
+    writeArea.addEventListener('input', () => {
+      counterEl.textContent = writeArea.value.length + ' caracteres';
+    });
+  }
+
+  let recording = false;
+  function toggleRecord(){
+    recording = !recording;
+    const btn = document.getElementById('record-btn');
+    const txt = document.getElementById('record-text');
+    const dot = document.getElementById('record-dot');
+    const status = document.getElementById('audio-status');
+    if(!btn || !txt || !dot || !status) return;
+
+    if(recording){
+      btn.classList.add('recording');
+      dot.textContent = '🔴';
+      txt.textContent = 'Praticando agora...';
+      status.innerHTML = 'Momento de prática: fale em voz alta suas frases com GOING TO. Use: <strong>I am going to study, They are going to start, She is going to cook</strong> e outros que você criar! 🎧';
+    }else{
+      btn.classList.remove('recording');
+      dot.textContent = '⏺️';
+      txt.textContent = 'Marcar momento de prática';
+      status.textContent = 'Prática pausada. Clique de novo quando quiser focar na fala.';
+    }
+  }
+
+  function resetPractice(){
+    recording = false;
+    const btn = document.getElementById('record-btn');
+    const txt = document.getElementById('record-text');
+    const dot = document.getElementById('record-dot');
+    const status = document.getElementById('audio-status');
+    if(!btn || !txt || !dot || !status) return;
+
+    btn.classList.remove('recording');
+    dot.textContent = '⏺️';
+    txt.textContent = 'Marcar momento de prática';
+    status.innerHTML = 'Nenhum áudio real é gravado – use o botão como compromisso de prática em voz alta. 🎧';
+  }
+
+  function copyToSpreadsheet(){
+    const text = collectLessonText();
+    if(!navigator.clipboard){
+      alert('Seu navegador não permite cópia automática. Selecione o texto manualmente.');
+      return;
+    }
+    navigator.clipboard.writeText(text).then(()=>{
+      alert('Conteúdo copiado! Cole (Ctrl+V) na sua planilha.');
+    }).catch(()=>{
+      alert('Não foi possível copiar automaticamente. Selecione e copie manualmente.');
+    });
+  }
+
+  function collectLessonText(){
+    const blocks = [];
+    document.querySelectorAll('.card-inner').forEach(inner=>{
+      const clone = inner.cloneNode(true);
+      // Remove interactive elements and non-content parts from the cloned content
+      clone.querySelectorAll('button, input, textarea, select, label, .micro-practice-section, .super-tip, .char-counter, .feedback-message, .controls-row, .export-bar, .footer-nav, .footer-meta, .neon-header, .tabs, .app, .block-container, .example-en, .example-pt, .section-sub, .section-title, .sub-title, .exercise-section').forEach(el=>el.remove());
+      // Clean up extra spaces/newlines
+      let cleanedText = clone.innerText.trim();
+      cleanedText = cleanedText.replace(/\s{2,}/g, ' '); // Replace multiple spaces with single space
+      cleanedText = cleanedText.replace(/\n\s*\n/g, '\n\n'); // Replace multiple newlines with double newline
+      blocks.push(cleanedText);
+    });
+    return blocks.join('\n\n-----------------------------\n\n');
+  }
+
+  // Initial tab display
+  document.addEventListener('DOMContentLoaded', () => {
+    showTab('overview');
+  });
+</script>
+</body>
+</html>
